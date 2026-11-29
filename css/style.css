@@ -176,7 +176,7 @@ body::before {
     gap: 2px;
     width: fit-content;
     min-width: 220px;
-    margin: 0 auto 24px;
+    margin: 0 auto 18px;
     padding: 13px 28px;
     background: rgba(34, 7, 11, 0.76);
     border: 1px solid rgba(255, 175, 140, 0.38);
@@ -197,8 +197,23 @@ body::before {
 }
 
 .map-open-btn .map-icon {
-    margin-bottom: 2px;
+    flex-shrink: 0;
+    margin: 0;
 }
+
+.map-open-btn .map-btn-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    line-height: 1.25;
+}
+
+.map-open-btn .label-en {
+    margin-top: 2px;
+    font-size: 0.64rem;
+}
+
 
 .label-en {
     display: block;
