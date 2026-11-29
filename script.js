@@ -37,8 +37,17 @@ const ALL_TEMPLE_FILES = [
 let currentDetailFile = "";
 
 // =========================================
-// 2. 画面切り替え・HTML読み込み
+// 2. 画面切り替え・HTML読み込み（背景テーマも連動）
 // =========================================
+function setPageTheme(themeClass) {
+    // 鑑賞モード（zen-mode）は維持しつつ、ページ背景クラスだけ切り替える
+    const isZen = document.body.classList.contains("zen-mode");
+    document.body.className = themeClass;
+    if (isZen) {
+        document.body.classList.add("zen-mode");
+    }
+}
+
 function hideAllScreens() {
     ["screen-home", "screen-list", "screen-detail"].forEach(id => {
         const el = document.getElementById(id);
@@ -58,14 +67,20 @@ function loadScreen(targetId, file) {
             target.style.display = "block";
             window.scrollTo({ top: 0, behavior: "instant" });
 
-            // 詳細画面を開いたときは「前の札所」「次の札所」ボタンを自動生成
+            // 画面に応じた背景クラスを body に適用
             if (targetId === "screen-detail") {
+                setPageTheme("page-detail");
                 currentDetailFile = file;
                 injectPrevNextButtons(file);
+            } else if (file === "manner.html") {
+                setPageTheme("page-manner");
+            } else if (targetId === "screen-list") {
+                setPageTheme("page-list");
             }
         })
         .catch(err => console.error("読み込みエラー:", err));
 }
+
 
 // =========================================
 // 3. 詳細画面用：「前の札所」「次の札所」ボタン自動生成
@@ -146,11 +161,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ホームに戻る（イベント委譲）
+     // ホームに戻る（イベント委譲）
     document.addEventListener("click", (e) => {
         const btnHome = e.target.closest(".btn-back-home");
         if (btnHome) {
             hideAllScreens();
+            setPageTheme("page-home");
             document.getElementById("screen-home").style.display = "block";
             window.scrollTo({ top: 0, behavior: "instant" });
         }
@@ -171,6 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 loadScreen("screen-list", "kagawa-icon.html");
             } else if (screenList && screenList.innerHTML.trim() !== "") {
                 hideAllScreens();
+                setPageTheme("page-list");
                 screenList.style.display = "block";
             }
         }
