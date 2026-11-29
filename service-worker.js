@@ -1,5 +1,5 @@
 // 大きく仕様を変えたときはここのバージョンを "v5", "v6" に上げると全端末で即リセットされます
-const CACHE_NAME = "v6";
+const CACHE_NAME = "v8";
 
 // オフラインでも確実に動くように初期キャッシュするファイル一覧
 const STATIC_FILES = [
