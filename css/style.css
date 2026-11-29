@@ -17,7 +17,8 @@ body {
 }
 
 
-body {
+body,
+body, page-home {
     min-height: 100vh;
     background-color: #0d182b;
     background-image:
