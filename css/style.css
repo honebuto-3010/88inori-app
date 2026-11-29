@@ -129,7 +129,9 @@ body::before {
     position: relative;
     display: flex;
     align-items: center;
-    padding-left: 16%;
+    justify-content: center;
+    padding-left: 36px;
+    padding-left: 0;
 }
 
 .hero-text-group {
