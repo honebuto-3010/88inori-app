@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>四国八十八ヶ所巡礼｜Shikoku 88 Temple Pilgrimage</title>
+    <meta name="description" content="四国八十八ヶ所霊場めぐり（お遍路）の札所情報・巡礼地図・参拝マナーをまとめたバイリンガルガイド。">
+
+    <!-- ファビコン（作成したPNGを指定） -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+
+    <!-- PWA / スマホホーム画面アイコン設定 -->
+    <link rel="apple-touch-icon" href="images/180-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0b162a">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Google Fonts（Yuji Syuku・Inter・Noto Serif JP・Shippori Mincho） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-icon.css">
+    <link rel="stylesheet" href="css/tokushima.css">
+    <link rel="stylesheet" href="css/kochi.css">
+    <link rel="stylesheet" href="css/ehime.css">
+    <link rel="stylesheet" href="css/kagawa.css">
+</head>
+
+<body>
+    <div id="screen-home">
+
+        <section class="hero-photo">
+
+            <div class="mobile-header">
+                <div class="mobile-icon">八十八
+                </div>
+
+                <h1 class="mobile-title"></h1>
+
+                <div id="menu" class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-text-group">
+                    <h1 class="hero-title">
+                        千二百年の<br>祈りをたどる<br>悠久の巡礼路
+                    </h1>
+                    <p class="hero-subtitle-en">
+                        1,200 YEARS OF DEVOTION — THE SACRED SHIKOKU TRAIL
+                    </p>
+                </div>
+            </div>
+
+
+        </section>
+
+        <button id="show-map-btn" class="map-open-btn">
+            <svg class="map-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C8.7 2 6 4.7 6 8c0 4.5 6 12 6 12s6-7.5 6-12c0-3.3-2.7-6-6-6z" />
+                <circle cx="12" cy="8" r="2.5" />
+            </svg>
+            <span class="map-btn-text">
+                巡礼地図を見る
+                <span class="label-en">Open Pilgrimage Map</span>
+            </span>
+        </button>
+        <div id="menu-content" class="menu-content pc-nav">
+            <a id="link-tokushima">徳島県
+                <span class="label-en">Tokushima</span>
+            </a>
+            <a id="link-kochi">高知県
+                <span class="label-en">Kochi</span>
+            </a>
+            <a id="link-ehime">愛媛県
+                <span class="label-en">Ehime</span>
+            </a>
+            <a id="link-kagawa">香川県
+                <span class="label-en">Kagawa</span>
+            </a>
+            <a id="link-manner">参拝マナー
+                <span class="label-en">Manners</span>
+            </a>
+        </div>
+
+        <!-- スマホ専用 下部ナビ -->
+        <div class="mobile-bottom-nav">
+            <a id="link-tokushima">徳島県
+                <span class="label-en">Tokushima</span>
+            </a>
+            <a id="link-kochi">高知県
+                <span class="label-en">Kochi</span>
+            </a>
+            <a id="link-ehime">愛媛県
+                <span class="label-en">Ehime</span>
+            </a>
+            <a id="link-kagawa">香川県
+                <span class="label-en">Kagawa</span>
+            </a>
+            <a id="link-manner">参拝マナー
+                <span class="label-en">Manners</span>
+            </a>
+        </div>
+
+
+        <section class="map-section">
+            <h2 class="map-title">巡礼地図
+                <span class="label-en">Junrei Map</span>
+            </h2>
+            <div class="map-container">
+                <img src="images/overview-map-01.png">
+            </div>
+        </section>
+
+    </div>
+
+    <!-- フルスクリーン地図（モーダル） -->
+    <div class="fullscreen-map" style="display:none;">
+        <button id="close-map-btn" class="map-close-btn">閉じる
+            <span class="label-en">Close</span>
+        </button>
+
+        <h2 class="map-title">巡礼地図
+            <span class="label-en">Pilgrimage Map</span>
+        </h2>
+
+        <div class="map-container">
+            <img src="images/overview-map-01.png" alt="四国八十八ヶ所 巡礼地図">
+            <p class="map-zoom-hint">※指で拡大（ピンチアウト）して詳細をご覧いただけます
+                <span class="label-en">Pinch to zoom in for details</span>
+            </p>
+        </div>
+
+        <!-- お遍路の概要と弘法大師の由来 -->
+        <div class="pilgrimage-guide">
+
+            <div class="guide-block">
+                <h3>四国お遍路とは
+                    <span class="label-en">About the Shikoku Pilgrimage</span>
+                </h3>
+                <p>
+                    四国八十八ヶ所霊場めぐり（お遍路）は、徳島・高知・愛媛・香川の四国四県に点在する88の寺院を巡拝する、全長約1,400kmの伝統的な巡礼の旅です。宗派や国籍を問わず、誰もが自分のペースで歩み、祈りを捧げることができます。
+                    <span class="label-en">
+                        The Shikoku 88 Temple Pilgrimage (Ohenro) is a traditional 1,400 km spiritual journey connecting
+                        88 temples across Tokushima, Kōchi, Ehime, and Kagawa. Open to people of all faiths and
+                        backgrounds, pilgrims can travel at their own pace.
+                    </span>
+                </p>
+            </div>
+
+            <div class="guide-block">
+                <h3>弘法大師（空海）の由来
+                    <span class="label-en">Origin &amp; Kōbō Daishi (Kūkai)</span>
+                </h3>
+                <p>
+                    約1200年前、平安時代の高僧・弘法大師（空海）が修行を重ね、人々の災厄を取り除き幸福を願って開創したと伝えられています。お遍路では「同行二人（どうぎょうににん）」の教えのもと、巡礼者は常に弘法大師と共に歩むとされています。
+                    <span class="label-en">
+                        Over 1,200 years ago, the Buddhist monk Kōbō Daishi (Kūkai) trained across Shikoku and
+                        established these sacred sites for the peace and well-being of all people. Guided by the spirit
+                        of “Dōgyō Ninin” (Two Traveling Together), pilgrims are believed to walk alongside Kōbō Daishi
+                        at every step.
+                    </span>
+                </p>
+            </div>
+
+            <div class="guide-block">
+                <h3>4つの道場（四県めぐり）
+                    <span class="label-en">The Four Stages of Enlightenment</span>
+                </h3>
+                <ul class="dojo-summary-list">
+                    <li>
+                        <strong>阿波（徳島県｜1番〜23番）：発心の道場</strong>
+                        <span class="label-en">Awa (Tokushima | Temples 1–23): Awakening — Where the spiritual journey
+                            begins.</span>
+                    </li>
+                    <li>
+                        <strong>土佐（高知県｜24番〜39番）：修行の道場</strong>
+                        <span class="label-en">Tosa (Kōchi | Temples 24–39): Ascetic Training — Long coastal paths
+                            testing perseverance.</span>
+                    </li>
+                    <li>
+                        <strong>伊予（愛媛県｜40番〜65番）：菩提の道場</strong>
+                        <span class="label-en">Iyo (Ehime | Temples 40–65): Enlightenment — Deepening wisdom through
+                            historic towns and mountains.</span>
+                    </li>
+                    <li>
+                        <strong>讃岐（香川県｜66番〜88番）：涅槃の道場</strong>
+                        <span class="label-en">Sanuki (Kagawa | Temples 66–88): Nirvana — Reaching completion at the
+                            88th temple, Ōkuboji.</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 一覧画面を読み込む枠 -->
+    <div id="screen-list" style="display:none;"></div>
+
+    <!-- 詳細画面を読み込む枠 -->
+    <div id="screen-detail" style="display:none;"></div>
+    <script src="js/script.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker
+                    .register("service-worker.js")
+                    .then(reg => {
+                        console.log("Service Worker registered:", reg);
+                    })
+                    .catch(err => {
+                        console.log("Service Worker registration failed:", err);
+                    });
+            });
+        }
+    </script>
+
+</body>
+
+</html>
