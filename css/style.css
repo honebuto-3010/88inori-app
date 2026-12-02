@@ -11,7 +11,10 @@ html,
 body {
     margin: 0;
     padding: 0;
+    width: 100%;
+    max-width: 100%;
     overflow-x: hidden;
+    overscroll-behavior-x: none;
     font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
     color: #ffffff;
 }
@@ -20,6 +23,7 @@ body {
 body,
 body.page-home {
     min-height: 100vh;
+    min-height: 100dvh;
     background-color: #0d182b;
     background-image:
         /* 地平線から滲む朝日の光 */
@@ -41,7 +45,6 @@ body.page-home {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
     position: relative;
 }
 
@@ -358,7 +361,8 @@ body.zen-mode .pc-nav {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding: 72px 16px max(32px, env(safe-area-inset-bottom));
+    /* ボタンを下げた分、上の余白（72px → 88px）も少し広げて見出しとのバランスを調整 */
+    padding: calc(88px + env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
     overflow-y: auto;
     z-index: 99999;
     animation: modalFadeIn 0.25s ease-out;
@@ -371,9 +375,10 @@ body.zen-mode .pc-nav {
 
 .map-close-btn {
     position: fixed;
-    top: 18px;
-    right: 18px;
-    padding: 9px 18px;
+    /* 18px → 34px に下げて、ノッチ・ステータスバーと被らず押しやすく調整 */
+    top: calc(34px + env(safe-area-inset-top));
+    right: 22px;
+    padding: 10px 20px;
     font-family: inherit;
     font-size: 0.9rem;
     background: rgba(34, 7, 11, 0.86);
@@ -387,6 +392,7 @@ body.zen-mode .pc-nav {
     z-index: 100000;
     text-align: center;
 }
+
 
 .fullscreen-map .map-title {
     margin: 0 0 14px;
