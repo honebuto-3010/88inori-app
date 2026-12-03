@@ -133,8 +133,8 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-left: 36px;
-    padding-left: 0;
+    padding: 4vh 0 0 0;
+    box-sizing: border-box;
 }
 
 .hero-text-group {
@@ -149,7 +149,7 @@ body::before {
     writing-mode: vertical-rl;
     text-orientation: upright;
     font-family: 'Yuji Syuku', serif;
-    font-size: 1.48rem;
+    font-size: clamp(1.25rem, 3.2vh, 1.48rem);
     font-weight: 400;
     line-height: 1.9;
     letter-spacing: 0.18em;
@@ -345,9 +345,6 @@ body.zen-mode .pc-nav {
     pointer-events: none;
 }
 
-/* =========================================
-   8. フルスクリーン地図モーダル（黒鳶ガラス統一）
-   ========================================= */
 /* =========================================
    8. フルスクリーン地図モーダル（黒鳶ガラス統一）
    ========================================= */
