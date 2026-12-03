@@ -84,11 +84,11 @@ body::before {
    ========================================= */
 .mobile-header {
     width: 100%;
-    height: 80px;
+    min-height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: calc(safe-area-inset-top, 0px) + 24px) 20px 12px;
     background: transparent;
     position: relative;
     z-index: 10;
