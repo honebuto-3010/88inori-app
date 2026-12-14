@@ -88,7 +88,7 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: calc(safe-area-inset-top, 0px) + 24px) 20px 12px;
+    padding: calc(env(safe-area-inset-top, 0px) + 24px) 20px 12px;
     background: transparent;
     position: relative;
     z-index: 10;
