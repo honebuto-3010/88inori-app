@@ -1,0 +1,231 @@
+@charset "utf-8";
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   1. 背景（夜空の星と淡い月明かり：外部画像ゼロ）
+   ========================================= */
+body.page-detail {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #050a18;
+    background-image:
+        /* 1層目：右上の夜空に浮かぶ淡い月光の暈（かさ） */
+        radial-gradient(
+            circle at 78% 14%,
+            rgba(235, 244, 255, 0.22) 0%,
+            rgba(165, 200, 245, 0.10) 18%,
+            rgba(30, 55, 110, 0) 48%
+        ),
+        /* 2層目：夜空に静かに瞬く小さな星々（SVG・画像ファイル不要） */
+        url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='42' cy='58' r='1.1' opacity='0.65'/%3E%3Ccircle cx='128' cy='34' r='0.8' opacity='0.45'/%3E%3Ccircle cx='215' cy='82' r='1.3' opacity='0.75'/%3E%3Ccircle cx='310' cy='46' r='0.9' opacity='0.50'/%3E%3Ccircle cx='76' cy='145' r='0.7' opacity='0.40'/%3E%3Ccircle cx='184' cy='128' r='1.0' opacity='0.55'/%3E%3Ccircle cx='268' cy='162' r='1.2' opacity='0.60'/%3E%3Ccircle cx='335' cy='135' r='0.8' opacity='0.35'/%3E%3Ccircle cx='28' cy='230' r='1.0' opacity='0.45'/%3E%3Ccircle cx='112' cy='210' r='1.4' opacity='0.65'/%3E%3Ccircle cx='195' cy='255' r='0.8' opacity='0.35'/%3E%3Ccircle cx='292' cy='240' r='1.1' opacity='0.50'/%3E%3Ccircle cx='65' cy='315' r='0.9' opacity='0.40'/%3E%3Ccircle cx='160' cy='330' r='1.1' opacity='0.45'/%3E%3Ccircle cx='250' cy='310' r='0.7' opacity='0.30'/%3E%3Ccircle cx='325' cy='295' r='1.0' opacity='0.40'/%3E%3C/g%3E%3C/svg%3E"),
+        /* 3層目：天頂の漆黒から地平線の深い阿波藍への夜空グラデーション */
+        linear-gradient(
+            180deg,
+            #040814 0%,     /* 天頂：星が瞬く静寂の漆黒 */
+            #081229 32%,    /* 上部：月明かりが滲む深い紺碧 */
+            #0d1e40 68%,    /* 中盤：澄み切った夜空の阿波藍 */
+            #152a52 100%    /* 地平線：月光にほのかに照らされた藍鼠色 */
+        );
+    background-size:
+        cover,
+        360px 360px,
+        cover;
+    background-position:
+        center,
+        top left,
+        center;
+    background-repeat:
+        no-repeat,
+        repeat,
+        no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+/* =========================================
+   【パターン1】月光と銀線の「夜空透過ガラス」スタイル
+   ========================================= */
+.temple-card {
+    position: relative;
+    width: calc(100% - 32px);
+    max-width: 640px;
+    margin: 22px auto 0;
+    padding: 28px 20px 24px;
+    background: rgba(8, 16, 36, 0.58); /* 星空がうっすら透ける高い透明感 */
+    border: 1px solid rgba(215, 232, 255, 0.35); /* 月光をイメージした銀白色の枠線 */
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 36px rgba(2, 5, 14, 0.55), inset 0 0 24px rgba(200, 225, 255, 0.06);
+    color: rgba(255, 255, 255, 0.96);
+}
+
+/* 札所番号（夜空に灯る朱色の印章） */
+.temple-number {
+    display: table;
+    margin: 0 auto 14px;
+    padding: 5px 18px;
+    background: rgba(168, 38, 30, 0.85);
+    border: 1px solid rgba(255, 195, 165, 0.55);
+    border-radius: 999px;
+    font-family: 'Yuji Syuku', serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.18em;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(185, 45, 35, 0.45);
+}
+
+/* 寺号タイトル */
+.temple-title {
+    margin: 0 0 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(215, 232, 255, 0.22);
+    text-align: center;
+    font-family: 'Yuji Syuku', serif;
+    font-size: 1.56rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+.temple-title rt {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: rgba(215, 235, 255, 0.88);
+}
+
+.temple-title .title-en {
+    display: block;
+    margin-top: 8px;
+    font-family: "Inter", sans-serif;
+    font-size: 0.80rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: rgba(200, 225, 255, 0.78);
+}
+
+/* 10項目の基本情報 */
+.temple-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.temple-info p {
+    margin: 0;
+    padding-bottom: 11px;
+    border-bottom: 1px solid rgba(215, 232, 255, 0.12);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.96);
+    text-align: left;
+}
+
+.temple-info p:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.temple-info p > span:first-child {
+    font-weight: 600;
+    color: #b8dcff; /* 月明かりのような淡い銀青色 */
+    letter-spacing: 0.04em;
+}
+
+.temple-info .label-en {
+    display: block;
+    margin-top: 3px;
+    font-family: "Inter", sans-serif;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: rgba(200, 225, 255, 0.65);
+    text-align: left;
+}
+
+/* Google Map ボタン */
+.map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 9px 18px;
+    background: linear-gradient(135deg, rgba(168, 42, 34, 0.9), rgba(115, 20, 24, 0.95));
+    border: 1px solid rgba(255, 185, 150, 0.50);
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.map-button::before {
+    content: "📍";
+}
+
+/* 下部4ボタン（前の札所・次の札所 ／ ホームに戻る・一覧に戻る） */
+.back-buttons {
+    width: calc(100% - 32px);
+    max-width: 640px;
+    margin: 16px auto calc(96px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-back-home,
+.btn-back-list,
+.btn-prev-temple,
+.btn-next-temple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 11px 12px;
+    background: rgba(8, 16, 36, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(215, 232, 255, 0.35);
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 0.90rem;
+    color: rgba(255, 255, 255, 0.96);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-back-home:active,
+.btn-back-list:active,
+.btn-prev-temple:active,
+.btn-next-temple:active {
+    transform: scale(0.97);
+}
+
+/* 「次の札所」は旅の進行方向としてほんのり朱色枠でアクセント */
+.btn-next-temple {
+    border-color: rgba(255, 185, 155, 0.55);
+}
+
+/* 1番の「前の札所」・88番の「次の札所」など無効状態のとき */
+.back-buttons button:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+
+.back-buttons .label-en {
+    font-family: "Inter", sans-serif;
+    font-size: 0.66rem;
+    color: rgba(200, 225, 255, 0.75);
+    margin-top: 2px;
+}

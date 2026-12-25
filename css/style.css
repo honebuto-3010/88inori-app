@@ -1,0 +1,1205 @@
+@charset "utf-8";
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   1. 全体ベース・夜明けグラデーション背景
+   ========================================= */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    color: #ffffff;
+}
+
+
+body,
+body.page-home {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #0d182b;
+    background-image:
+        /* 地平線から滲む朝日の光 */
+        radial-gradient(
+            circle at 72% 62%,
+            rgba(255, 198, 105, 0.26) 0%,
+            rgba(218, 74, 44, 0.22) 28%,
+            rgba(158, 35, 35, 0) 62%
+        ),
+        /* 夜空の藍色から朝焼けの朱色・深紅への変化 */
+        linear-gradient(
+            180deg,
+            #0b162a 0%,     /* 天頂：夜の名残の深い藍色 */
+            #1e2749 28%,    /* 上部：夜明け前の紫紺 */
+            #5e1f35 48%,    /* 中盤：藍と赤が溶け合う黎明の茜色 */
+            #b52e22 72%,    /* 地平線：主役となる深みのある朱色 */
+            #1a0406 100%    /* 足元：大地・山影の深い黒鳶色 */
+        );
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* 画面全体に継ぎ目なく薄く和紙の風合いを重ねる（外部画像不要・エラーゼロ） */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='washiNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23washiNoise)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================================
+   2. トップ画面レイアウト（#screen-home）
+   ========================================= */
+#screen-home {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+/* 不要な埋め込み地図セクションと空要素を非表示 */
+.map-section,
+.mobile-title,
+.hamburger {
+    display: none !important;
+}
+
+/* =========================================
+   3. 上部ヘッダー（「八十八」アイコン）
+   ========================================= */
+.mobile-header {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: transparent;
+    position: relative;
+    z-index: 10;
+}
+
+.mobile-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(94, 22, 28, 0.78);
+    border: 1px solid rgba(255, 175, 140, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(10, 2, 4, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: 'Yuji Syuku', serif;
+    font-size: 0.72rem;
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 0.96);
+    user-select: none;
+}
+
+/* =========================================
+   4. 中央タイトルエリア（縦書き＋英語表記）
+   ========================================= */
+.hero-photo {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-image {
+    width: 100%;
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 36px;
+    padding-left: 0;
+}
+
+.hero-text-group {
+    display: flex;
+    flex-direction: row-reverse; /* 右から左へ（日本語縦書き → 左隣に英語縦書き） */
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.hero-title {
+    margin: 0;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: 'Yuji Syuku', serif;
+    font-size: 1.48rem;
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.97);
+    text-shadow: 0 2px 12px rgba(11, 22, 42, 0.65);
+}
+
+.hero-subtitle-en {
+    margin: 6px 0 0 0;
+    writing-mode: vertical-rl;
+    font-family: "Inter", "Helvetica Neue", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    color: rgba(255, 225, 210, 0.68);
+    text-shadow: 0 1px 6px rgba(11, 22, 42, 0.5);
+}
+
+/* =========================================
+   5. 「巡礼地図を見る」ボタン（黒鳶ガラス統一）
+   ========================================= */
+.map-open-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: fit-content;
+    min-width: 220px;
+    margin: 0 auto 18px;
+    padding: 13px 28px;
+    background: rgba(34, 7, 11, 0.76);
+    border: 1px solid rgba(255, 175, 140, 0.38);
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.96);
+    font-family: inherit;
+    font-size: 1.02rem;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(12, 2, 4, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.map-open-btn:active {
+    transform: scale(0.97);
+}
+
+.map-open-btn .map-icon {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.map-open-btn .map-btn-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    line-height: 1.25;
+}
+
+.map-open-btn .label-en {
+    margin-top: 2px;
+    font-size: 0.64rem;
+}
+
+.label-en {
+    display: block;
+    font-family: "Inter", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: rgba(255, 225, 210, 0.78);
+    margin-top: 2px;
+}
+
+/* =========================================
+   6. ナビゲーション（スマホ下部 & PC用）
+   ========================================= */
+.pc-nav {
+    display: none;
+}
+
+.mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3項目に最適化 */
+    align-items: center;
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 16px;
+    right: 16px;
+    padding: 10px 6px;
+    background: rgba(28, 6, 10, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 165, 135, 0.38);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(10, 2, 4, 0.45);
+    z-index: 9999;
+}
+
+.mobile-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4px 4px;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255, 175, 140, 0.16);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.mobile-bottom-nav a:last-child {
+    border-right: none;
+}
+
+.mobile-bottom-nav a:active {
+    opacity: 0.65;
+}
+
+
+/* PC画面幅（768px以上）のときのナビ切り替え */
+@media (min-width: 768px) {
+    .mobile-bottom-nav {
+        display: none;
+    }
+
+    .pc-nav {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 12px 24px;
+        background: rgba(28, 6, 10, 0.84);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 165, 135, 0.38);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(10, 2, 4, 0.45);
+        z-index: 9999;
+    }
+
+    .pc-nav a {
+        padding: 6px 16px;
+        font-size: 0.92rem;
+        color: rgba(255, 255, 255, 0.95);
+        text-decoration: none;
+        border-right: 1px solid rgba(255, 175, 140, 0.16);
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .pc-nav a:last-child {
+        border-right: none;
+    }
+}
+
+/* =========================================
+   7. 鑑賞モード（タップでUIフェード切り替え）
+   ========================================= */
+.mobile-header,
+.map-open-btn,
+.mobile-bottom-nav,
+.pc-nav {
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.zen-mode .mobile-header {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+}
+
+body.zen-mode .map-open-btn,
+body.zen-mode .mobile-bottom-nav {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+}
+
+body.zen-mode .pc-nav {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+    pointer-events: none;
+}
+
+/* =========================================
+   8. フルスクリーン地図モーダル（黒鳶ガラス統一）
+   ========================================= */
+/* =========================================
+   8. フルスクリーン地図モーダル（黒鳶ガラス統一）
+   ========================================= */
+.fullscreen-map {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 4, 7, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    /* ボタンを下げた分、上の余白（72px → 88px）も少し広げて見出しとのバランスを調整 */
+    padding: calc(88px + env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    z-index: 99999;
+    animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.map-close-btn {
+    position: fixed;
+    /* 18px → 34px に下げて、ノッチ・ステータスバーと被らず押しやすく調整 */
+    top: calc(34px + env(safe-area-inset-top));
+    right: 22px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: rgba(34, 7, 11, 0.86);
+    border: 1px solid rgba(255, 165, 135, 0.4);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(10, 2, 4, 0.45);
+    cursor: pointer;
+    z-index: 100000;
+    text-align: center;
+}
+
+
+.fullscreen-map .map-title {
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.96);
+}
+
+.fullscreen-map .map-container {
+    width: 100%;
+    max-width: 640px;
+    background: rgba(34, 7, 11, 0.84);
+    border: 1px solid rgba(255, 165, 135, 0.36);
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 10px 28px rgba(10, 2, 4, 0.5);
+}
+
+.fullscreen-map .map-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* =========================================
+   8-2. 巡礼ガイドテキスト（黒鳶ガラス枠）
+   ========================================= */
+.fullscreen-map .map-zoom-hint {
+    margin: 10px 0 2px;
+    font-size: 0.78rem;
+    text-align: center;
+    color: rgba(255, 235, 225, 0.85);
+    letter-spacing: 0.04em;
+}
+
+.fullscreen-map .pilgrimage-guide {
+    width: 100%;
+    max-width: 640px;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* 3つのセクションそれぞれの黒鳶ガラス枠 */
+.fullscreen-map .guide-block {
+    background: rgba(34, 7, 11, 0.84);
+    border: 1px solid rgba(255, 165, 135, 0.36);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 28px rgba(10, 2, 4, 0.5);
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.fullscreen-map .guide-block h3 {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 175, 140, 0.25);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(255, 235, 225, 0.98);
+}
+
+.fullscreen-map .guide-block p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.75;
+    letter-spacing: 0.03em;
+}
+
+.fullscreen-map .guide-block p .label-en {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: rgba(255, 225, 210, 0.78);
+}
+
+/* 4つの道場（内側の小枠＆黒丸消し） */
+.fullscreen-map .dojo-summary-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fullscreen-map .dojo-summary-list li {
+    padding: 10px 14px;
+    background: rgba(18, 4, 7, 0.45);
+    border: 1px solid rgba(255, 175, 140, 0.22);
+    border-radius: 10px;
+    font-size: 0.88rem;
+}
+
+.fullscreen-map .dojo-summary-list li strong {
+    font-weight: 500;
+    color: rgba(255, 225, 205, 0.98);
+}
+
+.fullscreen-map .dojo-summary-list li .label-en {
+    margin-top: 4px;
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+/* =========================================
+   地図モーダル統合パーツ（2×2グリッド・サマリー・魅力）
+   ========================================= */
+.map-modal-header {
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.dojo-grid-section {
+    width: 100%;
+    max-width: 680px;
+    margin: 16px 0;
+}
+
+.dojo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.dojo-card {
+    background: rgba(38, 10, 16, 0.72);
+    border: 1px solid rgba(255, 165, 135, 0.28);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.dojo-card:active {
+    transform: scale(0.98);
+    border-color: rgba(255, 200, 150, 0.7);
+}
+
+.dojo-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.pref-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+/* 地図のピン色と連動 */
+.dot-tokushima { background-color: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+.dot-kochi     { background-color: #e879f9; box-shadow: 0 0 6px #e879f9; }
+.dot-ehime     { background-color: #fb923c; box-shadow: 0 0 6px #fb923c; }
+.dot-kagawa    { background-color: #4ade80; box-shadow: 0 0 6px #4ade80; }
+
+.pref-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.pref-name .en {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: rgba(255, 220, 210, 0.75);
+}
+
+.temple-range {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.dojo-stage {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #f6c468; /* 品のあるゴールド */
+    margin-bottom: 4px;
+}
+
+.dojo-stage .en {
+    font-size: 0.74rem;
+    font-weight: 500;
+}
+
+.dojo-desc {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.45;
+}
+
+.dojo-desc .label-en {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255, 220, 210, 0.65);
+    margin-top: 2px;
+}
+
+/* 全88ヶ寺・総距離サマリーバー */
+.pilgrimage-summary-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(38, 10, 16, 0.72);
+    border: 1px solid rgba(255, 165, 135, 0.28);
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-main {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.summary-item .label-en {
+    font-size: 0.74rem;
+    color: rgba(255, 220, 210, 0.75);
+}
+
+.summary-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 165, 135, 0.28);
+}
+
+/* 四国遍路の魅力リスト */
+.highlights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.highlights-list li {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.highlight-lead {
+    color: #f6c468; /* テーマに合わせたゴールド強調 */
+    font-weight: 700;
+}
+
+.highlights-list .label-en {
+    display: block;
+    font-size: 0.76rem;
+    color: rgba(255, 220, 210, 0.7);
+    margin-top: 3px;
+}
+/* =========================================
+   全88ヶ寺 横断検索画面（入力時のみ表示）
+   ========================================= */
+.global-search-page {
+    min-height: 100dvh;
+    padding: calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.global-search-header {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 18px;
+    padding: 4px 44px; /* 右上の✕ボタンとタイトルが重ならないための余白 */
+}
+
+/* 右上の角にピタッと固定する「✕」閉じるボタン */
+.global-search-header .search-close-x {
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: rgba(28, 6, 10, 0.72);
+    border: 1px solid rgba(255, 185, 150, 0.38);
+    color: #ffffff;
+    font-size: 1.05rem;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.global-search-header .search-close-x:active {
+    transform: scale(0.92);
+    border-color: #f6c468;
+}
+
+.global-search-header h2 {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.global-search-header .label-en {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 220, 210, 0.75);
+}
+
+.temple-search-box {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 20px;
+}
+
+.temple-search-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(28, 6, 10, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 185, 150, 0.42);
+    border-radius: 16px;
+    padding: 0 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.2s ease;
+}
+
+.temple-search-inner:focus-within {
+    border-color: #f6c468;
+}
+
+.search-icon {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-right: 10px;
+}
+
+#global-temple-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 16px;
+    padding: 14px 0;
+}
+
+#global-temple-input::placeholder {
+    color: rgba(255, 220, 210, 0.55);
+    font-size: 0.86rem;
+}
+
+.search-clear-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    color: #ffffff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 0.78rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.search-status-msg {
+    text-align: center;
+    color: rgba(255, 220, 210, 0.75);
+    font-size: 0.86rem;
+    margin-top: 24px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   詳細画面：現地天気カード
+   ========================================= */
+.weather-detail-card {
+    background: linear-gradient(135deg, rgba(22, 38, 62, 0.88) 0%, rgba(16, 22, 38, 0.88) 100%);
+    border-color: rgba(125, 211, 252, 0.3);
+}
+
+.weather-loading {
+    text-align: center;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.weather-main-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.weather-now {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.weather-emoji {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.weather-temp {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.weather-desc {
+    font-size: 0.78rem;
+    color: rgba(186, 230, 253, 0.9);
+    margin-top: 3px;
+}
+
+.weather-sub-stats {
+    text-align: right;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.6;
+}
+
+.weather-sub-stats strong {
+    color: #f6c468;
+}
+
+/* =========================================
+   参拝マナーヘッダー：右上の「✕」閉じるボタン
+   ========================================= */
+.manner-header-with-close {
+    position: relative;
+}
+
+.manner-header-with-close .manner-close-x {
+    position: absolute !important;
+    top: 12px;
+    right: 12px;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50%;
+    background: rgba(28, 6, 10, 0.75);
+    border: 1px solid rgba(255, 185, 150, 0.38);
+    color: #ffffff;
+    font-size: 1rem;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, border-color 0.2s ease;
+    z-index: 10;
+}
+
+.manner-header-with-close .manner-close-x:active {
+    transform: scale(0.92);
+    border-color: #f6c468;
+}
+
+/* =========================================
+   詳細画面：上部の余白調整（セーフエリア対応）
+   ========================================= */
+#screen-detail {
+    padding-top: calc(28px + env(safe-area-inset-top)) !important;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom)) !important;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* =========================================
+   詳細画面：モーダル起動ボタン（2つ並び）
+   ========================================= */
+.detail-modal-triggers {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.detail-trigger-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: rgba(16, 22, 38, 0.88);
+    border: 1px solid rgba(246, 196, 104, 0.35);
+    border-radius: 16px;
+    padding: 15px 18px;
+    text-align: left;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.detail-trigger-btn:active {
+    transform: scale(0.98);
+    border-color: #f6c468;
+}
+
+.trigger-icon {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.trigger-text {
+    flex: 1;
+}
+
+.trigger-text strong {
+    display: block;
+    font-size: 0.96rem;
+    color: #ffffff;
+}
+
+.trigger-text .en {
+    display: block;
+    font-size: 0.74rem;
+    color: rgba(255, 220, 180, 0.72);
+    margin-top: 2px;
+}
+
+.trigger-arrow {
+    font-size: 1.4rem;
+    color: #f6c468;
+    font-weight: bold;
+}
+
+/* =========================================
+   詳細画面＆モーダル：和モダン・デザイン強化CSS
+   ========================================= */
+
+/* 1. タイトルカードの高級感アップ */
+.hero-detail-card {
+    position: relative;
+    background: radial-gradient(circle at top, rgba(165, 42, 42, 0.25) 0%, rgba(14, 20, 36, 0.94) 75%) !important;
+    border: 1px solid rgba(246, 196, 104, 0.45) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(246, 196, 104, 0.08) !important;
+}
+
+/* 2. モーダル起動ボタンを左右2列の美しいタイル型に変更 */
+.detail-modal-triggers {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+}
+
+.detail-trigger-btn {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 18px 10px !important;
+    background: linear-gradient(160deg, rgba(28, 36, 58, 0.9) 0%, rgba(15, 21, 38, 0.95) 100%) !important;
+    border: 1px solid rgba(246, 196, 104, 0.35) !important;
+    border-radius: 16px !important;
+    gap: 8px !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.detail-trigger-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(246, 196, 104, 0.7), transparent);
+}
+
+.detail-trigger-btn .trigger-icon {
+    font-size: 1.6rem !important;
+    margin-bottom: 2px;
+}
+
+.detail-trigger-btn .trigger-arrow {
+    display: none !important; /* 2列タイルでは矢印を消してスッキリさせる */
+}
+
+/* 3. モーダルを確実に画面中央に浮かび上がらせる */
+#temple-detail-modal.manner-modal-overlay,
+#manner-detail-modal.manner-modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(6, 10, 20, 0.82) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    z-index: 10000 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)) !important;
+}
+
+#temple-detail-modal .manner-modal-box,
+#manner-detail-modal .manner-modal-box {
+    width: 100% !important;
+    max-width: 560px !important;
+    max-height: 82dvh !important;
+    overflow-y: auto !important;
+    background: linear-gradient(180deg, #1a233a 0%, #0f1526 100%) !important;
+    border: 1px solid rgba(246, 196, 104, 0.45) !important;
+    border-radius: 20px !important;
+    padding: 20px 18px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 24px rgba(246, 196, 104, 0.06) !important;
+    animation: modalPopIn 0.22s ease-out;
+}
+
+@keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* モーダル上部のヘッダーと「✕ 閉じる」ボタンの整列 */
+#temple-detail-modal .manner-modal-top,
+#manner-detail-modal .manner-modal-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 16px !important;
+    border-bottom: 1px solid rgba(246, 196, 104, 0.22) !important;
+}
+
+#temple-detail-modal .manner-modal-close,
+#manner-detail-modal .manner-modal-close {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+    font-size: 0.82rem !important;
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+}
+
+/* モーダル内の各情報ボックスを洗練させる */
+#temple-detail-modal .detail-info-grid p,
+#temple-detail-modal .detail-info-list p {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-left: 3px solid #f6c468 !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+}
+
+/* =========================================
+   詳細画面：パンくずリスト＆大画面バランス調整（統合版）
+   ========================================= */
+#screen-detail {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+}
+
+#screen-detail .detail-cards-wrapper {
+    width: 100%;
+    max-width: 560px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 14px;
+    margin: 0 auto;
+}
+
+/* パンくずリスト（左右に分けて表示するスマートバー） */
+.detail-breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: rgba(16, 22, 38, 0.78);
+    border: 1px solid rgba(246, 196, 104, 0.25);
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-sizing: border-box;
+}
+
+/* 左側：県名・道場名（タップで一覧へ戻る） */
+.detail-breadcrumb .crumb-link {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    color: rgba(255, 220, 180, 0.95) !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+/* 真ん中の「›」は非表示にして左右に分ける */
+.detail-breadcrumb .crumb-sep {
+    display: none !important;
+}
+
+/* 右側：札所番号（バッジ風にして際立たせる） */
+.detail-breadcrumb .crumb-current {
+    background: rgba(246, 196, 104, 0.16);
+    border: 1px solid rgba(246, 196, 104, 0.45);
+    color: #f6c468;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+
+.detail-trigger-btn {
+    padding: 20px 12px !important;
+}
+
+#screen-detail .back-buttons {
+    width: 100%;
+    max-width: 560px;
+    margin: 16px auto 0;
+}
+
+/* 詳細画面が表示されているときだけ flex レイアウトを有効にする */
+#screen-detail[style*="display: block"],
+#screen-detail[style*="display: flex"] {
+    display: flex !important;
+}
+
+/* =========================================
+   詳細画面：御本尊ご真言カード
+   ========================================= */
+.shingon-detail-card {
+    background: linear-gradient(135deg, rgba(42, 24, 16, 0.85) 0%, rgba(16, 22, 38, 0.9) 100%) !important;
+    border: 1px solid rgba(246, 196, 104, 0.35) !important;
+    padding: 14px 18px !important;
+    text-align: center;
+}
+
+.shingon-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(246, 196, 104, 0.18);
+    font-size: 0.78rem;
+}
+
+.shingon-label {
+    color: #f6c468;
+    font-weight: 700;
+}
+
+.shingon-deity {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+}
+
+.shingon-phrase {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+}
+
+.shingon-en {
+    font-size: 0.74rem;
+    color: rgba(255, 220, 180, 0.72);
+    margin-top: 3px;
+    font-style: italic;
+}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>その作法と礼節</title>
+
+    <!-- ファビコン・アプリアイコン設定 -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/180-icon.png">
+
+    <!-- PWA / スマホホーム画面アイコン設定 -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0b162a">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Google Fonts（Noto Serif・EB Garamond） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=EB+Garamond:wght@400;600&display=swap"
+        rel="stylesheet">
+        
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/manner.css">
+</head>
+
+
+<body>
+    <div class="mag-header manner-header-with-close">
+        <button class="btn-back-home manner-close-x" aria-label="閉じる">✕</button>
+        <h2>
+            参拝マナー・作法ガイド
+            <span class="label-en">Pilgrimage Etiquette &amp; Manners Guide</span>
+        </h2>
+        <p class="manner-lead-sub">知りたい項目をタップすると詳細が開きます
+            <span class="label-en">Tap any topic below to view details</span>
+        </p>
+    </div>
+
+
+    <!-- 5つの項目選択メニュー（スクロール不要で一目で選べる） -->
+    <section class="manner-menu-grid">
+        <button class="manner-menu-card" data-modal-target="modal-manner-intro">
+            <span class="menu-badge gold">基本</span>
+            <div class="menu-card-text">
+                <strong>はじめに ─ なぜマナーが大切なのか</strong>
+                <span class="label-en">Introduction — Why Etiquette Matters</span>
+            </div>
+            <span class="menu-arrow">›</span>
+        </button>
+
+        <button class="manner-menu-card" data-modal-target="modal-manner-steps">
+            <span class="menu-badge gold">作法</span>
+            <div class="menu-card-text">
+                <strong>基本の参拝作法（手水・鐘・賽銭・納札）</strong>
+                <span class="label-en">Basic Worship Steps (5 Steps)</span>
+            </div>
+            <span class="menu-arrow">›</span>
+        </button>
+
+        <button class="manner-menu-card" data-modal-target="modal-manner-common">
+            <span class="menu-badge warn">注意</span>
+            <div class="menu-card-text">
+                <strong>神社・寺院 共通の NG 行動</strong>
+                <span class="label-en">Common NG Behaviors</span>
+            </div>
+            <span class="menu-arrow">›</span>
+        </button>
+
+        <button class="manner-menu-card" data-modal-target="modal-manner-temple">
+            <span class="menu-badge warn">寺院</span>
+            <div class="menu-card-text">
+                <strong>寺院（お寺）だけの NG 行動</strong>
+                <span class="label-en">NG Behaviors at Temples</span>
+            </div>
+            <span class="menu-arrow">›</span>
+        </button>
+
+        <button class="manner-menu-card" data-modal-target="modal-manner-shrine">
+            <span class="menu-badge warn">神社</span>
+            <div class="menu-card-text">
+                <strong>神社だけの NG 行動</strong>
+                <span class="label-en">NG Behaviors at Shrines</span>
+            </div>
+            <span class="menu-arrow">›</span>
+        </button>
+
+        <button class="manner-menu-card" data-modal-target="modal-manner-essence">
+            <span class="menu-badge gold">知識</span>
+            <div class="menu-card-text">
+                <strong>お寺と神社の「呼び方・在り方」の違い</strong>
+                <span class="label-en">Temples vs. Shrines — Names &amp; Essence</span>
+            </div>
+            <span class="menu-arrow">›</span>
+        </button>
+
+    </section>
+
+    <!-- =========================================
+     項目ごとの詳細モーダル（タップした項目だけ表示）
+     ========================================= -->
+    <div id="manner-detail-modal" class="manner-modal-overlay" style="display:none;">
+        <div class="manner-modal-box">
+            <div class="manner-modal-top">
+                <span id="manner-modal-tag" class="menu-badge gold">作法</span>
+                <button class="js-close-manner-modal manner-modal-close">✕ 閉じる</button>
+            </div>
+
+            <!-- 1. はじめに -->
+            <div id="modal-manner-intro" class="manner-modal-content" style="display:none;">
+                <h3>はじめに ─ なぜ NG 行動を知る必要があるのか
+                    <span class="label-en">Introduction — Why Understanding NG Behaviors Matters</span>
+                </h3>
+                <div class="manner-detail-item">
+                    <p>神社や寺院は、長い歴史の中で人々の祈りが積み重なってきた特別な場所です。そのため、参拝者が知らず知らずのうちに「やってはいけない行動」をしてしまうと、その場の空気を乱すだけでなく、他の参拝者の祈りを妨げてしまうこともあります。
+                        <span class="label-en">Shrines and temples are sacred places where countless prayers have
+                            accumulated over centuries. When visitors unknowingly engage in prohibited behaviors, it can
+                            disturb the atmosphere and disrupt the prayers of others.</span>
+                    </p>
+                </div>
+                <div class="manner-detail-item" style="margin-top: 12px;">
+                    <strong>心遣いとしてのマナー</strong>
+                    <p>単なる堅苦しいルールではなく、「その場を尊重し、祈りの空気を守るための心遣い」です。正しい作法を知ることで、巡礼の旅はより深く豊かなものになります。
+                        <span class="label-en">Etiquette is not merely a set of rules, but an expression of respect to
+                            preserve the sacred atmosphere.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. 基本の参拝作法 -->
+            <div id="modal-manner-steps" class="manner-modal-content" style="display:none;">
+                <h3>基本の参拝作法 ─ 手水と賽銭・お参りの流れ
+                    <span class="label-en">Basic Worship Etiquette — Purification &amp; Offering Steps</span>
+                </h3>
+                <div class="manner-detail-list">
+                    <div class="manner-detail-item">
+                        <strong>💧 1. 手水（ちょうず）で心身を清める</strong>
+                        <p>右手で柄杓を持ち左手を洗い、持ち替えて右手を洗い、再び右手で左手のひらに水を受け口をすすぎます（柄杓に直接口をつけない）。最後にもう一度左手を洗い、柄杓を立てて柄を洗ってから伏せて戻します。
+                            <span class="label-en">Wash your left hand, then right hand, rinse your mouth using your
+                                cupped left hand (never touch the ladle to your lips), wash your left hand again, and
+                                tilt the ladle upright to rinse the handle.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item">
+                        <strong>🔔 2. 鐘楼（しょうろう）で鐘をつく ※参拝前のみ</strong>
+                        <p>お寺では、本堂へお参りする前に鐘を1回静かにつきます（禁止されている場合は省略）。参拝後に鐘をつくのは「戻り鐘」と呼ばれ縁起が悪いとされるため避けます。
+                            <span class="label-en">At temples, ring the bell once gently before visiting the main hall.
+                                Avoid ringing it after worship (“modori-gane”).</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item">
+                        <strong>🪙 3. 賽銭（さいせん）は静かに納める</strong>
+                        <p>本堂（次に大師堂）の前に立ったら軽く一礼し、お賽銭は投げ入れず、賽銭箱へそっと滑り込ませるように納めます。
+                            <span class="label-en">Stand before the Main Hall (and then the Daishi Hall), bow lightly,
+                                and gently place your offering into the box without throwing it.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item">
+                        <strong>🕯️ 4. 蝋燭（ろうそく）と線香を供える</strong>
+                        <p>蝋燭に火を灯して立て、その火から線香（通常3本）に火をつけて香炉に立てます。他人の蝋燭から火をもらう「もらい火」はマナー違反とされるため、必ず自分のマッチやライターを使います。
+                            <span class="label-en">Light a candle, then light three incense sticks from your own flame.
+                                Never take fire from another's candle.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item">
+                        <strong>🙏 5. 納札を納め、合掌・読経して一礼する</strong>
+                        <p>納札箱に納札を入れ、数珠を持って静かに合掌し、お経や御宝号（「南無大師遍照金剛」）を唱えます。最後に深く一礼し、同じ手順で大師堂へお参りしてから納経所へ向かいます。
+                            <span class="label-en">Place your name slip in the box, hold your prayer beads, place your
+                                hands together quietly, and recite the mantra. Repeat at the Daishi Hall before visiting
+                                the Nokyo office.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 共通の NG 行動 -->
+            <div id="modal-manner-common" class="manner-modal-content" style="display:none;">
+                <h3>① 神社・寺院 共通の NG 行動
+                    <span class="label-en">Common NG Behaviors at Shrines and Temples</span>
+                </h3>
+                <div class="manner-detail-list">
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 参道の真ん中を歩く</strong>
+                        <p>参道の中央は「正中」と呼ばれ、神仏が通る道とされます。参拝者は端を歩くのが基本です。
+                            <span class="label-en">The center of the approach path (“seichū”) is for deities. Walk along
+                                the sides.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 大声で話す・騒ぐ</strong>
+                        <p>聖域は静寂を大切にする場所です。会話は控えめにし、周囲の祈りを尊重しましょう。
+                            <span class="label-en">Sacred areas value silence. Keep conversations quiet.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 撮影禁止エリアでの写真撮影</strong>
+                        <p>本殿・本堂周辺は撮影禁止のことが多いです。看板や案内を必ず確認しましょう。
+                            <span class="label-en">Photography is often forbidden near the main hall. Always check
+                                signs.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 無断で建物や仏像に触れる</strong>
+                        <p>文化財が多く、触れることで劣化を招きます。特に仏像は絶対に触れないでください。
+                            <span class="label-en">Many structures and statues are cultural properties. Never touch
+                                Buddhist statues.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 寺院だけの NG 行動 -->
+            <div id="modal-manner-temple" class="manner-modal-content" style="display:none;">
+                <h3>③ 寺院（お寺）だけの NG 行動
+                    <span class="label-en">NG Behaviors Specific to Buddhist Temples</span>
+                </h3>
+                <div class="manner-detail-list">
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 合掌せずに手を叩く</strong>
+                        <p>寺院では拍手はしません。静かに合掌し、一礼するのが基本です。
+                            <span class="label-en">Clapping is not practiced at temples. Quietly place your hands
+                                together and bow.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 線香の火を口で吹き消す</strong>
+                        <p>仏前で息を吹きかけるのは無作法です。手であおいで消しましょう。
+                            <span class="label-en">Blowing air toward the Buddha is improper. Fan the flame gently with
+                                your hand instead.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 仏像の前でポーズを取って写真撮影</strong>
+                        <p>仏像は信仰の対象であり観光地ではありません。礼節を保ちましょう。
+                            <span class="label-en">Buddhist statues are objects of devotion, not tourist
+                                attractions.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 神社だけの NG 行動 -->
+            <div id="modal-manner-shrine" class="manner-modal-content" style="display:none;">
+                <h3>② 神社だけの NG 行動
+                    <span class="label-en">NG Behaviors Specific to Shinto Shrines</span>
+                </h3>
+                <div class="manner-detail-list">
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 鳥居の前で一礼しない</strong>
+                        <p>鳥居は神域の入口です。くぐる前後の一礼は最低限の礼儀です。
+                            <span class="label-en">The torii marks the entrance to the sacred domain. Bow before and
+                                after passing through.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 賽銭を投げるように入れる</strong>
+                        <p>賽銭は「投げる」ものではなく「そっと入れる」ものです。音を立てるのは無作法です。
+                            <span class="label-en">Offerings should be placed gently, not thrown. Making loud noises is
+                                considered disrespectful.</span>
+                        </p>
+                    </div>
+                    <div class="manner-detail-item warn">
+                        <strong>⚠ 拍手の仕方が乱暴</strong>
+                        <p>二礼二拍手一礼は丁寧に。強く叩きすぎるのは場の空気を乱します。
+                            <span class="label-en">Perform “two bows, two claps, one bow” gently. Excessively loud claps
+                                disturb the atmosphere.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- お寺と神社の呼び方・在り方の違い -->
+            <div id="modal-manner-essence" class="manner-modal-content" style="display:none;">
+                <h3>お寺と神社の「呼び方・在り方」の違い
+                    <span class="label-en">Temples vs. Shrines — Names &amp; Spiritual Essence</span>
+                </h3>
+                <div class="manner-detail-list">
+                    <div class="manner-detail-item">
+                        <strong>📛 1. 呼び方（名前のつき方）の違い</strong>
+                        <p>【お寺】「〇〇寺（じ・でら）」「〇〇院（いん）」「〇〇大師」と呼ばれ、さらに「竺和山（じくわざん）」のように<strong>山号（さんごう）</strong>がつくのが特徴です。<br>
+                            【神社】「〇〇神社」「〇〇神宮」「〇〇大社」「〇〇八幡宮」のように呼ばれます。
+                            <span class="label-en">Temples end in -ji, -dera, or -in, and carry a mountain prefix
+                                (Sangō). Shrines end in -jinja, -jingū, or -taisha.</span>
+                        </p>
+                    </div>
+
+                    <div class="manner-detail-item">
+                        <strong>🧘 2. 場所としての「在り方」の違い</strong>
+                        <p>【お寺（仏教）】お釈迦様の教えに基づき、僧侶が修行し、仏様（如来・菩薩など）に祈りを捧げて心の悟りや救いを求める<strong>「修行と信仰の道場」</strong>です。<br>
+                            【神社（神道）】自然や祖先など日本古来の神々（八百万の神）をお祀りし、日々の感謝や土地の平穏を祈る<strong>「神聖な杜（もり）」</strong>です。
+                            <span class="label-en">Temples are Buddhist centers for spiritual training and devotion to
+                                Buddhas. Shrines are Shinto sacred spaces dedicated to native deities (Kami) and
+                                nature.</span>
+                        </p>
+                    </div>
+
+                    <div class="manner-detail-item">
+                        <strong>👤 3. そこにいる人の違い</strong>
+                        <p>【お寺】住職や僧侶（お坊さん）が勤め、お経を唱え、納経所で御朱印を記帳します。<br>
+                            【神社】神職（神主さん）や巫女（みこ）が神様にお仕えしています。
+                            <span class="label-en">Temples are served by Buddhist monks (Jūshoku / Sōryo), while Shrines
+                                are served by Shinto priests (Kannushi) and shrine maidens (Miko).</span>
+                        </p>
+                    </div>
+
+                    <div class="manner-detail-item">
+                        <strong>🤝 4. 四国遍路と「神仏習合」の心</strong>
+                        <p>日本では古くから神様と仏様を共に敬う「神仏習合」の文化があり、お遍路の札所の中にも鳥居や鎮守社（神様）が境内に祀られているお寺が多く残っています。
+                            <span class="label-en">Through Japan's tradition of Shinbutsu-shūgō (harmonizing Shinto and
+                                Buddhism), many Shikoku pilgrimage temples still enshrine guardian Shinto deities within
+                                their grounds.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</body>
+
+</html>
