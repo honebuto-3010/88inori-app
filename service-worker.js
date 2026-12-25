@@ -1,4 +1,4 @@
-const CACHE_NAME = "bilingual-henro-v5";
+const CACHE_NAME = "bilingual-henro-v1";
 
 // 実際のフォルダ構成（icon/・js/・css/・images/）と完全一致させた基本キャッシュリスト
 const STATIC_FILES = [
@@ -51,6 +51,11 @@ self.addEventListener("install", event => {
 
 // 2. キャッシュ優先 ＋ 88ヶ所の個別お寺ページも開いた瞬間に自動でキャッシュ保存
 self.addEventListener("fetch", event => {
+  // 天気API（open-meteo.com）は常に最新情報を取得するためキャッシュから除外
+  if (event.request.url.includes("open-meteo.com")) {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
       if (cachedResponse) {
