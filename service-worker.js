@@ -15,9 +15,7 @@ const STATIC_FILES = [
 
   // jsフォルダ内（3ファイル）
   "js/script.js",
-  "js/distance.js",
-  "js/manner.js",
-
+  
   // cssフォルダ内の全ファイル（7ファイル）
   "css/style.css",
   "css/style-icon.css",
