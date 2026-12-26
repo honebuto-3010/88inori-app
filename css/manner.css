@@ -75,7 +75,7 @@ body.page-manner {
    3. 上部タイトルヘッダー（夜空透過ガラス ＋ 銀白枠）
    ========================================= */
 .mag-header {
-    margin-top: 22px;
+    margin-top: calc(22px + env(safe-area-inset-top));
     margin-bottom: 18px;
     padding: 26px 20px 22px;
     background: rgba(8, 16, 36, 0.58);
