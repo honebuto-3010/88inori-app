@@ -1,4 +1,4 @@
-const CACHE_NAME = "bilingual-henro-v4";
+const CACHE_NAME = "bilingual-henro-v5";
 
 // 実際のフォルダ構成（icon/・js/・css/・images/）と完全一致させた基本キャッシュリスト
 const STATIC_FILES = [
